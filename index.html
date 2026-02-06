@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffe6f0 0%, #ffb3d9 50%, #ff99cc 100%);
+            background-attachment: fixed;
+            color: #333;
+            overflow-x: hidden;
+            transition: background 1s ease;
+        }
+
+        /* Cherry Blossom Texture Overlay */
+        .cherry-blossom-texture {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255, 192, 203, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 182, 193, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 228, 196, 0.1) 0%, transparent 50%);
+            background-size: 200px 200px, 150px 150px, 300px 300px;
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            transition: opacity 1s ease;
+        }
+
+        .thank-you-container {
+            display: none;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #d63384;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .valentine-question {
+            font-size: 2.5em;
+            color: #ff1493;
+            font-weight: bold;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            margin: 20px 0;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .message {
+            font-size: 1.5em;
+            line-height: 1.6;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .love-lines {
+            font-style: italic;
+            color: #8b0000;
+            margin: 10px 0;
+        }
+
+        .yes-button {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin: 20px 0;
+        }
+
+        .yes-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        .photo-section {
+            margin: 20px 0;
+        }
+
+        .photo-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            border: 5px solid #ff69b4;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-section img:hover {
+            transform: scale(1.05);
+        }
+
+        .photo-caption {
+            font-size: 1.2em;
+            color: #d63384;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 2em;
+            animation: fall 10s linear infinite;
+        }
+
+        .heart:nth-child(odd) { animation-delay: -5s; }
+        .heart:nth-child(even) { animation-delay: -2.5s; }
+
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .flower {
+            width: 100px;
+            height: 100px;
+            margin: 20px auto;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .flower .center {
+            width: 30px;
+            height: 30px;
+            background: #ffd700;
+            border-radius: 50%;
+            position: absolute;
+            top: 35px;
+            left: 35px;
+            z-index: 2;
+        }
+
+        .flower .petal {
+            width: 20px;
+            height: 40px;
+            background: #ff69b4;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            transform-origin: bottom center;
+            transition: transform 0.5s ease;
+        }
+
+        .flower .petal:nth-child(1) { transform: rotate(0deg); }
+        .flower .petal:nth-child(2) { transform: rotate(45deg); }
+        .flower .petal:nth-child(3) { transform: rotate(90deg); }
+        .flower .petal:nth-child(4) { transform: rotate(135deg); }
+        .flower .petal:nth-child(5) { transform: rotate(180deg); }
+        .flower .petal:nth-child(6) { transform: rotate(225deg); }
+        .flower .petal:nth-child(7) { transform: rotate(270deg); }
+        .flower .petal:nth-child(8) { transform: rotate(315deg); }
+
+        .flower.bloom .petal {
+            transform: rotate(0deg) scale(1.2);
+        }
+
+        .tulips {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .tulip {
+            width: 50px;
+            height: 80px;
+            background: linear-gradient(to top, #ff69b4 50%, #32cd32 50%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            margin: 0 10px;
+            position: relative;
+        }
+
+        .tulip::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 20px;
+            width: 10px;
+            height: 20px;
+            background: #228b22;
+            border-radius: 5px;
+        }
+
+        .confetti {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            display: none;
+        }
+
+        .thank-you-container .confetti { display: block; }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff69b4;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 0.9em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="cherry-blossom-texture"></div>
+    <div class="container" id="mainContainer">
+        <h1>Happy Valentine's Day, My Love!</h1>
+        <div class="valentine-question">Will you be my Valentine, my love?</div>
+        <div class="message">
+            <p>To my amazing Sanu,</p>
+            <p>You are the cherry blossom to my spring, bringing beauty and joy to my life. Every moment with you is magical. I love you more than words can say!</p>
+            <div class="love-lines">
+                <p>"In your eyes, I found my paradise."</p>
+                <p>"You are my everything, my heart's desire."</p>
+                <p>"With you, every day feels like Valentine's."</p>
+            </div>
+            <p>With all my heart,</p>
+            <p>[Meri Sanu]</p>
+        </div>
+        <div class="flower" id="bloomFlower">
+            <div class="center"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+        </div>
+        <p>Click the flower to make it bloom!</p>
+        <button class="yes-button" id="yesButton">Yes, I will!</button>
+        <footer>
+            Made with ❤️ for you
+        </footer>
+    </div>
+
+    <div class="thank-you-container" id="thankYouContainer">
+        <h1>Thank You So Much for Choosing Me!</h1>
+        <div class="message">
+            <p>I'm over the moon that you said yes! You make my world brighter every day.</p>
+            <div class="love-lines">
+                <p>"You are the peanut butter to my jelly, the cheese to my macaroni."</p>
+                <p>"With you, even laundry day feels romantic."</p>
+                <p>"I love you more than pizza, and that's saying something!"</p>
+                <p>"Forever yours, in sickness and in health... and in bad hair days."</p>
+            </div>
+            <img src="https://media.giphy.com/media/3o7TKz9bX9v9KzJzXe/giphy.gif" alt="Funny dancing heart GIF" style="width: 200px; height: auto; margin: 20px 0; border-radius: 10px;">
+        </div>
+        <div class="photo-section">
+            <img src="image.jpg" alt="Photo of my girlfriend" id="herPhoto">
+            <div class="photo-caption">My beautiful Valentine, [Mrs.Rashmi Gautam]!</div>
+        </div>
+        <div class="tulips">
+            <div class="tulip"></div>
+            <div class="tulip"></div>
+            <div class="tulip"></div>
+            <div class="tulip"></div>
+            <div class="tulip"></div>
+        </div>
+        <footer>
+            Made with ❤️ for you
+        </footer>
+        <div class="confetti">
+            <div class="confetti-piece" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="confetti-piece" style="left: 20%; animation-delay: 0.5s;"></div>
+            <div class="confetti-piece" style="left: 30%; animation-delay: 1s;"></div>
+            <div class="confetti-piece" style="left: 40%; animation-delay: 1.5s;"></div>
+            <div class="confetti-piece" style="left: 50%; animation-delay: 2s;"></div>
+            <div class="confetti-piece" style="left: 60%; animation-delay: 2.5s;"></div>
+            <div class="confetti-piece" style="left: 70%; animation-delay: 3s;"></div>
+            <div class="confetti-piece" style="left: 80%; animation-delay: 3.5s;"></div>
+            <div class="confetti-piece" style="left: 90%; animation-delay: 4s;"></div>
+        </div>
+    </div>
+
+    <div class="hearts">
+        <div class="heart" style="left: 10%; animation-duration: 8s;">❤️</div>
+        <div class="heart" style="left: 20%; animation-duration: 12s;">💖</div>
+        <div class="heart" style="left: 30%; animation-duration: 10s;">❤️</div>
+        <div class="heart" style="left: 40%; animation-duration: 9s;">💖</div>
+        <div class="heart" style="left: 50%; animation-duration: 11s;">❤️</div>
+        <div class="heart" style="left: 60%; animation-duration: 13s;">💖</div>
+        <div class="heart" style="left: 70%; animation-duration: 7s;">❤️</div>
+        <div class="heart" style="left: 80%; animation-duration: 14s;">💖</div>
+        <div class="heart" style="left: 90%; animation-duration: 6s;">❤️</div>
+    </div>
+
+    <script>
+        const flower = document.getElementById('bloomFlower');
+        const yesButton = document.getElementById('yesButton');
+        const mainContainer = document.getElementById('mainContainer');
+        const thankYouContainer = document.getElementById('thankYouContainer');
+
+        flower.addEventListener('click', () => {
+            flower.classList.toggle('bloom');
+        });
+
+        yesButton.addEventListener('click', () => {
+            mainContainer.style.opacity = '0';
+            setTimeout(() => {
+                mainContainer.style.display = 'none';
+                thankYouContainer.style.display = 'block';
+                thankYouContainer.style.opacity = '1';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
